@@ -1,0 +1,560 @@
+<html lang="en">
+
+<head>
+  <link rel="shortcut icon" href="/img/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-yH6S6uA3Uq6xY2bQ/0v0QHZK7h/+ZP6FtCk4w+lGQ6mG3x7YlzwR2PZ5kG3vDgfkY2U6vXb+kbTjz5O0zjqzpg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 6s linear infinite;
+    }
+    
+    /* Consistent container alignment */
+    .container {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 4rem;
+        padding-right: 4rem;
+      }
+    }
+    
+    /* Story animation */
+    .story-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    
+    .story-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Hero image size adjustment */
+    .hero-image {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    /* Responsive hero image */
+    @media (min-width: 768px) {
+      .hero-image {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="fixed w-full bg-white shadow z-50">
+    <div class="container flex justify-between items-center py-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <i class="fas fa-coffee text-orange-500 text-xl"></i>
+        <h1 class="text-xl sm:text-2xl font-bold text-orange-600">Café Modern</h1>
+      </div>
+      <!-- Menu (Desktop) -->
+      <nav class="hidden md:flex space-x-6 font-medium">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <a href="shop.html" class="hover:text-orange-600">Shop</a>
+        <a href="about.html" class="hover:text-orange-600">About</a>
+        <a href="contact.html" class="hover:text-orange-600">Contact</a>
+      </nav>
+
+      <!-- Hamburger (Mobile) -->
+      <button id="menuBtn" class="md:hidden text-2xl text-orange-600">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t shadow">
+      <div class="container flex flex-col py-4 space-y-3">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <a href="shop.html" class="hover:text-orange-600">Shop</a>
+        <a href="about.html" class="hover:text-orange-600">About</a>
+        <a href="contact.html" class="hover:text-orange-600">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-40 pb-16">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-6">The best coffee bean for every cup of your coffee</h2>
+          <p class="text-gray-600 mb-8 text-lg">Handpicked and freshly roasted beans for the perfect brew every time.</p>
+          <button class="bg-orange-600 text-white px-6 py-3 rounded-xl hover:bg-orange-700 mb-10 transition">Shop Now</button>
+
+          <!-- Feature Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="bg-white p-5 rounded-xl shadow border border-orange-600 flex flex-col items-center justify-center hover:scale-105 transition-transform duration-300">
+              <img src="/img/my10.jpg" alt="Quality First" class="w-16 h-16 mb-3 object-contain">
+              <h5 class="font-semibold text-gray-700">Quality First</h5>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl shadow border border-orange-600 flex flex-col items-center justify-center hover:scale-105 transition-transform duration-300">
+              <img src="/img/mycup3.jpg" alt="Fresh Beans" class="w-16 h-16 mb-3 object-contain">
+              <h5 class="font-semibold text-gray-700">Fresh Beans</h5>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl shadow border border-orange-600 flex flex-col items-center justify-center hover:scale-105 transition-transform duration-300">
+              <img src="/img/my4.jpg" alt="Best Taste" class="w-16 h-16 mb-3 object-contain">
+              <h5 class="font-semibold text-gray-700">Best Taste</h5>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <img src="img/hreo.jpg" alt="Fresh coffee beans and brewing equipment" class=" rounded-xl shadow-lg w-80 h-80 object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="py-16 bg-white">
+    <div class="container">
+      <h3 class="text-3xl font-bold mb-12 text-orange-700">Our Services</h3>
+
+      <!-- Stories row -->
+      <div class="flex gap-8 overflow-x-auto pb-4">
+        <!-- Story 1 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/hero.webp" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">BestSeller</p>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/coffehome.jpg" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Coffee Home</p>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/c.jpg" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">New Arrival</p>
+        </div>
+
+        <!-- Story 4 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/c2.jpg" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Our Favorite</p>
+        </div>
+
+        <!-- Story 5 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/hh.jpg" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Vanilla Coffee</p>
+        </div>
+
+        <!-- Story 6 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/6.jpg" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Lovely Coffee</p>
+        </div>
+
+        <!-- Story 7 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/hero2.jpg" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Best Taste</p>
+        </div>
+
+        <!-- Story 8 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/8.png" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">French Press</p>
+        </div>
+
+        <!-- Story 9 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/8.png" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Cold Brew</p>
+        </div>
+
+        <!-- Story 10 -->
+        <div class="flex flex-col items-center story-item relative group flex-shrink-0">
+          <div class="w-16 h-16 rounded-full p-[2px] relative overflow-hidden">
+            <img src="img/8.png" alt="Story" class="w-full h-full object-cover rounded-full border-2 border-orange-400 transition duration-300 group-hover:brightness-75">
+            <div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+              <span class="text-white text-[10px] font-semibold">View</span>
+            </div>
+          </div>
+          <p class="font-medium mt-2 text-sm text-gray-900">Americano</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestseller Section -->
+  <section class="py-16">
+    <div class="container">
+      <h2 class="text-3xl font-bold mb-4 text-orange-700">Bestseller</h2>
+      <p class="text-gray-500 mb-10">Everyone's favorite put together in a specially curated collection.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <!-- Item 1 -->
+        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 flex flex-col items-center hover:shadow-md transition">
+          <img src="img/pr1.png" alt="Anglesey Sunrise" class="w-44 mb-6">
+          <h3 class="font-semibold text-lg">Anglesey Sunrise</h3>
+          <p class="text-gray-500 mb-4">From $11</p>
+          <button class="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition add-item">
+            Add Item
+          </button>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 flex flex-col items-center hover:shadow-md transition">
+          <img src="img/pro3.png" alt="Herolda" class="w-44 mb-6">
+          <h3 class="font-semibold text-lg">Herolda</h3>
+          <p class="text-gray-500 mb-4">From $9.50</p>
+          <button class="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition add-item">
+            Add Item
+          </button>
+        </div>
+        
+        <!-- Item 3 -->
+        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 flex flex-col items-center hover:shadow-md transition">
+          <img src="img/pro4.png" alt="Vinyl" class="w-44 mb-6">
+          <h3 class="font-semibold text-lg">Vinyl</h3>
+          <p class="text-gray-500 mb-4">From $9</p>
+          <button class="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition add-item">
+            Add Item
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section class="py-16">
+    <div class="container">
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <img src="img/story.png" alt="Our Story" class="rounded-2xl shadow-lg w-full md:w-1/2 max-w-md object-cover">
+        <div class="md:w-1/2">
+          <h2 class="text-2xl font-bold mb-4 text-orange-600">Our Story</h2>
+          <h3 class="font-semibold text-lg mb-3">Be Social.</h3>
+          <p class="text-gray-600 leading-relaxed mb-5">
+            At our roastery, we believe that coffee is more than a beverage, it's a way to bring people together.
+            And that's what we did. As coffee nerds would do, we invited all our coffee friends and enthusiasts
+            to compete to see who could pour the best latte. Add a few pints with some great coffee and a DJ
+            and you've got a good time.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            Want to join us for our next event? Follow us on Instagram, send us a message and we'll keep you posted.
+            We can't wait to share a cup with you!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limited Edition Specialties Section -->
+  <section class="py-16">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+        <div>
+          <h2 class="text-3xl font-extrabold leading-snug mb-6">
+            Try one of our <br> Limited Edition Specialties
+          </h2>
+
+          <!-- Countdown -->
+          <div class="flex gap-8 mt-4 text-center">
+            <div>
+              <p id="days" class="text-4xl font-bold">00</p>
+              <span class="text-gray-500 text-sm">Days</span>
+            </div>
+            <div>
+              <p id="hours" class="text-4xl font-bold">00</p>
+              <span class="text-gray-500 text-sm">Hours</span>
+            </div>
+            <div>
+              <p id="minutes" class="text-4xl font-bold">00</p>
+              <span class="text-gray-500 text-sm">Mins</span>
+            </div>
+            <div>
+              <p id="seconds" class="text-4xl font-bold">00</p>
+              <span class="text-gray-500 text-sm">Secs</span>
+            </div>
+          </div>
+
+          <button class="mt-8 px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition">
+            Check It Out
+          </button>
+        </div>
+        <img src="img/pr2.png" alt="Limited Edition Coffee" class="rounded-2xl shadow-lg w-full max-w-md h-auto object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-16 bg-gray-100">
+    <div class="container">
+      <h3 class="text-4xl font-bold mb-12 text-center text-orange-700">What Our Customers Say</h3>
+
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Card 1 -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl hover:scale-105 transition-transform duration-300 text-center">
+          <img src="img/g3.jpg" alt="Sarah" class="w-20 h-20 mx-auto rounded-full border-4 border-orange-400 shadow-md mb-4 object-cover">
+          <p class="text-gray-700 italic mb-4">"Best coffee in town! I visit every week."</p>
+          <h5 class="font-semibold text-lg text-gray-900">— Simran</h5>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl hover:scale-105 transition-transform duration-300 text-center">
+          <img src="img/man2.jpg" alt="Ahmed" class="w-20 h-20 mx-auto rounded-full border-4 border-orange-400 shadow-md mb-4 object-cover">
+          <p class="text-gray-700 italic mb-4">"Loved the flavor and aroma, highly recommend."</p>
+          <h5 class="font-semibold text-lg text-gray-900">— Salma</h5>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl hover:scale-105 transition-transform duration-300 text-center">
+          <img src="img/g4.jpg" alt="Zahra" class="w-20 h-20 mx-auto rounded-full border-4 border-orange-400 shadow-md mb-4 object-cover">
+          <p class="text-gray-700 italic mb-4">"Friendly staff and amazing coffee every time!"</p>
+          <h5 class="font-semibold text-lg text-gray-900">— Sahra</h5>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="userModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-2xl p-6 w-96">
+      <h2 class="text-xl font-bold mb-4">Enter Your Details</h2>
+      <label class="block mb-2">Name:</label>
+      <input type="text" id="userName" class="w-full border border-gray-300 rounded-lg p-2 mb-3">
+      <label class="block mb-2">Email:</label>
+      <input type="email" id="userEmail" class="w-full border border-gray-300 rounded-lg p-2 mb-3">
+      <label class="block mb-2">Price:</label>
+      <input type="number" id="userPrice" class="w-full border border-gray-300 rounded-lg p-2 mb-4">
+      <div class="flex justify-end gap-3">
+        <button id="cancelBtn" class="px-4 py-2 bg-gray-300 rounded-lg">Cancel</button>
+        <button id="submitBtn" class="px-4 py-2 bg-orange-600 text-white rounded-lg">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 mt-16">
+    <div class="container">
+      <div class="grid md:grid-cols-4 gap-10">
+        <!-- Logo & About -->
+        <div>
+          <h2 class="text-2xl font-bold text-orange-500 mb-4">☕ Coffee Shop</h2>
+          <p class="text-gray-400 leading-relaxed">
+            Brewing happiness in every cup. Freshly roasted beans, cozy vibes, and unforgettable flavors. 
+            Join us for your daily coffee ritual.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="font-semibold text-lg mb-4 text-white">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-orange-500 transition">Home</a></li>
+            <li><a href="#menu" class="hover:text-orange-500 transition">Shop</a></li>
+            <li><a href="#about" class="hover:text-orange-500 transition">About</a></li>
+            <li><a href="#contact" class="hover:text-orange-500 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Opening Hours -->
+        <div>
+          <h3 class="font-semibold text-lg mb-4 text-white">Opening Hours</h3>
+          <ul class="space-y-2">
+            <li>Saturday - Thursday: 7am - 9pm</li>
+            <li>Thursday: 8am - 10pm</li>
+            <li>Friday: Closed</li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-semibold text-lg mb-4 text-white">Stay Connected</h3>
+          <form class="flex flex-col sm:flex-row gap-3">
+            <input type="email" placeholder="Enter your email" 
+              class="flex-1 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800">
+            <button type="submit" 
+              class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+              Subscribe
+            </button>
+          </form>
+          <div class="flex gap-4 mt-6 text-xl">
+            <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="text-center text-gray-500 mt-12 border-t border-gray-700 pt-6 text-sm">
+        © 2025 Café Modern. All rights reserved. Made with ❤ for coffee lovers.
+      </div>
+    </div>
+  </footer>
+
+  <!-- FontAwesome Icons -->
+  <script src="https://kit.fontawesome.com/a2e0e9f6c0.js" crossorigin="anonymous"></script>
+
+  <!-- Scripts -->
+  <script>
+    // Countdown Script
+    const endDate = new Date().getTime() + (15 * 24 * 60 * 60 * 1000); // 15 days from now
+    const timer = setInterval(function () {
+      const now = new Date().getTime();
+      const distance = endDate - now;
+
+      document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+
+      if (distance < 0) {
+        clearInterval(timer);
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+          document.getElementById(id).innerText = "00";
+        });
+      }
+    }, 1000);
+
+    // Add Item Modal
+    const modal = document.getElementById('userModal');
+    const userNameInput = document.getElementById('userName');
+    const userEmailInput = document.getElementById('userEmail');
+    const userPriceInput = document.getElementById('userPrice');
+    let currentItem = "";
+    
+    document.querySelectorAll(".add-item").forEach(button => {
+      button.addEventListener("click", function () {
+        currentItem = this.parentElement.querySelector("h3").innerText;
+        const defaultPrice = this.parentElement.querySelector("p").innerText.replace("From $", "");
+        userPriceInput.value = defaultPrice;
+        modal.classList.remove("hidden");
+      });
+    });
+    
+    document.getElementById("cancelBtn").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      userNameInput.value = "";
+      userEmailInput.value = "";
+    });
+    
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const name = userNameInput.value;
+      const email = userEmailInput.value;
+      const price = userPriceInput.value;
+
+      if (name && email && price) {
+        alert(`Order Details:\nItem: ${currentItem}\nPrice: $${price}\nName: ${name}\nEmail: ${email}`);
+        modal.classList.add("hidden");
+        userNameInput.value = "";
+        userEmailInput.value = "";
+        userPriceInput.value = "";
+      } else {
+        alert("Please fill in all fields.");
+      }
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Story Animation on Scroll
+    function revealStories() {
+      const items = document.querySelectorAll('.story-item');
+      items.forEach((item, index) => {
+        const top = item.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if (top < windowHeight - 50) {
+          setTimeout(() => {
+            item.classList.add('show');
+          }, index * 150); // stagger effect
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', revealStories);
+    window.addEventListener('load', revealStories);
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact - Coffee Shop</title>
+  <link rel="shortcut icon" href="/img/logo.png" >
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-yH6S6uA3Uq6xY2bQ/0v0QHZK7h/+ZP6FtCk4w+lGQ6mG3x7YlzwR2PZ5kG3vDgfkY2U6vXb+kbTjz5O0zjqzpg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-white to-orange-100 text-gray-800 antialiased">
+
+<!-- Navbar -->
+<header class="sticky top-0 z-40 bg-white/70 backdrop-blur-sm border-b">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <i class="fas fa-coffee text-orange-500 text-2xl"></i>
+      <h1 class="text-xl sm:text-2xl font-bold text-orange-600">Café Modern</h1>
+    </div>
+
+    <!-- Desktop Navbar -->
+    <nav class="hidden md:flex gap-8 items-center">
+      <a href="index.html" class="text-gray-700 hover:text-orange-600 font-medium">Home</a>
+      <a href="shop.html" class="text-gray-700 hover:text-orange-600 font-medium">Shop</a>
+      <a href="about.html" class="text-gray-700 hover:text-orange-600 font-medium">About</a>
+      <a href="contact.html" class="text-gray-700 hover:text-orange-600 font-medium">Contact</a>
+    </nav>
+
+    <!-- CTA Button -->
+    <a href="shop.html" class="hidden md:inline-block px-5 py-2 bg-orange-600 text-white font-semibold rounded-full shadow hover:bg-orange-700 transition">
+      Order Now
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+    <nav class="flex flex-col p-4 space-y-3">
+      <a href="index.html" class="text-gray-700 hover:text-orange-600">Home</a>
+      <a href="about.html" class="text-gray-700 hover:text-orange-600">About</a>
+      <a href="shop.html" class="text-gray-700 hover:text-orange-600">Shop</a>
+      <a href="contact.html" class="text-gray-700 hover:text-orange-600">Contact</a>
+      <a href="shop.html" class="px-4 py-2 bg-orange-600 text-white rounded-full text-center font-semibold hover:bg-orange-700">
+        Order Now
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Contact Section -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Get in Touch</h2>
+    <p class="mt-3 text-gray-600">We’d love to hear from you! Whether it’s feedback, questions, or just to say hello.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-12">
+    <!-- Contact Info -->
+    <div class="space-y-6">
+      <div class="bg-white/80 p-6 rounded-2xl shadow border border-orange-100">
+        <h3 class="text-xl font-bold text-orange-600 mb-3">Our Address</h3>
+        <p class="text-gray-700">km4 Coffee Street, Mogadishu, Somalia</p>
+      </div>
+
+      <div class="bg-white/80 p-6 rounded-2xl shadow border border-orange-100">
+        <h3 class="text-xl font-bold text-orange-600 mb-3">Call Us</h3>
+        <p class="text-gray-700">+252 61 0000000</p>
+      </div>
+
+      <div class="bg-white/80 p-6 rounded-2xl shadow border border-orange-100">
+        <h3 class="text-xl font-bold text-orange-600 mb-3">Email</h3>
+        <p class="text-gray-700">CaféModern.com</p>
+      </div>
+
+      <div class="bg-white/80 p-6 rounded-2xl shadow border border-orange-100">
+        <h3 class="text-xl font-bold text-orange-600 mb-3">Working Hours</h3>
+        <p class="text-gray-700">Mon - Sun: 7:00 AM - 10:00 PM</p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <form id="contactForm" class="bg-white/80 p-8 rounded-2xl shadow-xl border border-orange-100 space-y-5">
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500">
+        <p class="text-red-500 text-sm mt-1 hidden" id="nameError">Please enter your name</p>
+      </div>
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500">
+        <p class="text-red-500 text-sm mt-1 hidden" id="emailError">Please enter a valid email</p>
+      </div>
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Phone</label>
+        <input type="text" id="phone" placeholder="Enter your phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500">
+        <p class="text-red-500 text-sm mt-1 hidden" id="phoneError">Please enter a valid phone number</p>
+      </div>
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Message</label>
+        <textarea id="message" rows="4" placeholder="Write your message..." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+        <p class="text-red-500 text-sm mt-1 hidden" id="messageError">Please enter a message</p>
+      </div>
+      <button type="submit" class="w-full py-3 bg-orange-600 text-white font-semibold rounded-lg shadow hover:bg-orange-700 transition">
+        Send Message
+      </button>
+    </form>
+  </div>
+
+  <!-- Map -->
+  <div class="mt-16">
+    <iframe class="w-full h-80 rounded-2xl shadow-lg border border-orange-200"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31879.889224817785!2d45.3181613!3d2.0469347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3d5841e0b68d5ff7%3A0x9dca1a93b4c8a6b!2sMogadishu!5e0!3m2!1sen!2sso!4v1694463852955!5m2!1sen!2sso"
+      allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 mt-16">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+    <div>
+      <h2 class="text-2xl font-bold mb-2 text-orange-600">☕ Coffee Shop</h2>
+      <p class="text-gray-400 leading-relaxed">
+        Brewing happiness in every cup. Freshly roasted beans, cozy vibes, and unforgettable flavors. 
+        Join us for your daily coffee ritual.
+      </p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-lg mb-4 text-white">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-orange-500 transition">Home</a></li>
+        <li><a href="#menu" class="hover:text-orange-500 transition">Shop</a></li>
+        <li><a href="#about" class="hover:text-orange-500 transition">About</a></li>
+        <li><a href="#contact" class="hover:text-orange-500 transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold text-lg mb-4 text-white">Opening Hours</h3>
+      <ul class="space-y-2">
+        <li>Saturday - Thursday: 7am - 9pm</li>
+        <li>Thursday: 8am - 10pm</li>
+        <li>Friday: Closed</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold text-lg mb-4 text-white">Stay Connected</h3>
+      <form class="flex flex-col sm:flex-row gap-3">
+        <input type="email" placeholder="Enter your email" 
+          class="flex-1 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800">
+        <button type="submit" 
+          class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+          Subscribe
+        </button>
+      </form>
+      <div class="flex gap-4 mt-6 text-xl">
+        <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-500 mt-12 border-t border-gray-700 pt-6 text-sm">
+    © 2025 Café Modern. All rights reserved. Made with ❤ for coffee lovers.
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // Contact form validation
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    let valid = true;
+
+    if(name === ""){
+      document.getElementById('nameError').classList.remove('hidden');
+      valid = false;
+    } else { document.getElementById('nameError').classList.add('hidden'); }
+
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!emailPattern.test(email)){
+      document.getElementById('emailError').classList.remove('hidden');
+      valid = false;
+    } else { document.getElementById('emailError').classList.add('hidden'); }
+
+    const phonePattern = /^[0-9]{7,15}$/;
+    if(!phonePattern.test(phone)){
+      document.getElementById('phoneError').classList.remove('hidden');
+      valid = false;
+    } else { document.getElementById('phoneError').classList.add('hidden'); }
+
+    if(message === ""){
+      document.getElementById('messageError').classList.remove('hidden');
+      valid = false;
+    } else { document.getElementById('messageError').classList.add('hidden'); }
+
+    if(valid){
+      alert("Message sent successfully!");
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>

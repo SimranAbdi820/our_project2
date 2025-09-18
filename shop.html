@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" >
+<head>
+  <link rel="shortcut icon" href="/img/logo.png" >
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Coffee Shop</title>
+  <meta name="description" content="Modern Coffee Shop - single file demo using HTML, Tailwind CSS, and vanilla JavaScript">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-yH6S6uA3Uq6xY2bQ/0v0QHZK7h/+ZP6FtCk4w+lGQ6mG3x7YlzwR2PZ5kG3vDgfkY2U6vXb+kbTjz5O0zjqzpg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Small custom styles for glass effect and transitions */
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(6px); }
+    [data-theme="dark"] .glass { background: rgba(8,7,10,0.5); }
+    .fade-in { opacity: 0; transform: translateY(8px); transition: all 400ms ease; }
+    .fade-in.show { opacity: 1; transform: translateY(0); }
+    /* Cart scrollbar */
+    .cart-scroll { max-height: 60vh; overflow-y: auto; }
+    /* Simple focus outline for accessibility */
+    :focus { outline: 3px solid rgba(59,130,246,0.4); outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/70 backdrop-blur-sm border-b glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-4">
+          <i class="fas fa-coffee text-orange-500 text-1xl"></i>
+            <h1 class="text-2xl sm:text-2xl font-bold text-orange-600">Café Modern</h1>
+          </a>
+        </div>
+
+
+        <!-- Desktop nav + cart -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="text-gray-700 hover:text-orange-600 font-medium">Home</a>
+          <a href="shop.html" class="text-gray-700 hover:text-orange-600 font-medium">Shop</a>
+          <a href="about.html" class="text-gray-700 hover:text-orange-600 font-medium">About</a>
+          <a href="contact.html" class="text-gray-700 hover:text-orange-600 font-medium">Contact</a>
+          <button id="openCartBtn" class="ml-2 px-3 py-1 rounded-md bg-orange-500 text-white">Cart (<span id="cartCount">0</span>)</button>
+        </nav>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden">
+          <button id="menuToggle" aria-controls="mobileMenu" aria-expanded="false" class="p-2 rounded-md focus:ring">
+            <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M4 8h16M4 16h16" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t glass bg-white/60   ">
+      <div class="px-4 py-3 flex flex-col gap-2 ">
+        <a href="#home" class="block px-2 py-1 text-gray-700 hover:bg-gray-100 rounded">Home</a>
+        <a href="#shop" class="block px-2 py-1 text-gray-700 hover:bg-gray-100 rounded">Shop</a>
+        <a href="#about" class="block px-2 py-1 text-gray-700 hover:bg-gray-100 rounded">About</a>
+        <a href="#contact" class="block px-2 py-1 text-gray-700 hover:bg-gray-100 rounded">Contact</a>
+        <button id="openCartBtnMobile" class="mt-2 px-3 py-1 rounded-md bg-orange-500 text-white">Cart (<span id="cartCountMobile">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="space-y-12">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex flex-col-reverse md:flex-row items-center gap-8">
+        <div class="md:w-1/2">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Wake up better — coffee crafted with care.</h1>
+          <p class="mt-4 text-gray-600 max-w-xl text-sm sm:text-base">Local beans, sustainable roasting, and a cozy space — try our signature blends or build your perfect cup.</p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a href="#menu" class="inline-block px-5 py-3 rounded-md bg-orange-500 text-white shadow hover:scale-105 transform transition">Order Now</a>
+            <button id="learnBtn" class="inline-block px-4 py-3 rounded-md bg-white border glass text-gray-800 hover:scale-105 transform transition">Learn More</button>
+          </div>
+        </div>
+
+        <div class="md:w-1/2">
+          <div class="rounded-lg overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop&s=1" alt="Cup of coffee" loading="lazy" class="w-full h-48 sm:h-64 md:h-80 object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Carousel -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-2xl sm:text-3xl font-semibold mb-4">Featured</h2>
+      <div id="carousel" class="relative">
+        <div class="overflow-hidden rounded-lg">
+          <ul id="carouselList" class="flex transition-transform duration-500"></ul>
+        </div>
+        <button id="prevBtn" aria-label="Previous" class="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-orange-100 rounded-full">‹</button>
+        <button id="nextBtn" aria-label="Next" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-orange-100 rounded-full">›</button>
+      </div>
+    </section>
+
+    <!-- Menu Grid -->
+    <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-2xl sm:text-3xl font-semibold mb-6">Menu</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menuGrid" role="list"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="bg-white/60 glass border-t">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl sm:text-3xl font-semibold">About Our Coffee</h2>
+        <p class="mt-4 text-gray-600 max-w-3xl text-sm sm:text-base">We partner with local roasters and smallholder farms to source ethically and roast to highlight the origin. Our shop focuses on sustainability and community.</p>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 glass rounded-lg">
+            <h3 class="font-semibold text-base">Sourcing</h3>
+            <p class="text-sm text-gray-600">Direct relationships with farmers.</p>
+          </div>
+          <div class="p-4 glass rounded-lg">
+            <h3 class="font-semibold text-base">Sustainability</h3>
+            <p class="text-sm text-gray-600">Compostable packaging and minimal waste.</p>
+          </div>
+          <div class="p-4 glass rounded-lg">
+            <h3 class="font-semibold text-base">Community</h3>
+            <p class="text-sm text-gray-600">Events, classes, and tastings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl sm:text-3xl font-semibold">Contact Us</h2>
+      <form id="contactForm" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-medium">Name</label>
+          <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md border p-2 text-sm sm:text-base" required aria-required="true" />
+          <p class="mt-1 text-sm text-red-600 hidden" id="nameError">Please enter your name.</p>
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium">Email</label>
+          <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border p-2 text-sm sm:text-base" required aria-required="true" />
+          <p class="mt-1 text-sm text-red-600 hidden" id="emailError">Please enter a valid email.</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="message" class="block text-sm font-medium">Message</label>
+          <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border p-2 text-sm sm:text-base" required aria-required="true"></textarea>
+          <p class="mt-1 text-sm text-red-600 hidden" id="messageError">Please write a message.</p>
+        </div>
+        <div class="sm:col-span-2 text-right">
+          <button type="submit" class="px-4 py-2 rounded-md bg-orange-500 text-white text-sm sm:text-base">Send Message</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Cart Sidebar -->
+  <aside id="cart" class="fixed right-0 top-0 h-full w-full max-w-sm transform translate-x-full transition-transform bg-white shadow-lg z-50" aria-hidden="true" aria-labelledby="cartTitle">
+    <div class="p-4 flex items-center justify-between border-b">
+      <h2 id="cartTitle" class="font-semibold text-lg">Your Cart</h2>
+      <button id="closeCartBtn" aria-label="Close cart" class="text-gray-600 hover:text-gray-900">✕</button>
+    </div>
+    <div class="p-4 cart-scroll" id="cartItems"></div>
+    <div class="p-4 border-t">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-sm text-gray-600">Subtotal</p>
+          <p id="cartSubtotal" class="text-lg font-semibold">$0.00</p>
+        </div>
+        <div>
+          <button id="checkoutBtn" class="px-4 py-2 rounded-md bg-orange-500 text-white">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Item Modal -->
+  <div id="itemModal" class="fixed inset-0 hidden items-center justify-center z-60 bg-black/40" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-lg max-w-md w-full p-4 m-4">
+      <div class="flex justify-between items-start">
+        <h3 id="modalTitle" class="text-lg font-semibold">Item</h3>
+        <button id="closeModal" aria-label="Close modal" class="text-gray-600 hover:text-gray-900">✕</button>
+      </div>
+      <div class="mt-3" id="modalBody"></div>
+      <div class="mt-4 flex justify-end">
+        <button id="modalAddBtn" class="px-4 py-2 rounded-md bg-orange-500 text-white">Add to cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="fixed inset-0 hidden items-center justify-center z-60 bg-black/40">
+    <div class="bg-white rounded-lg max-w-md w-full p-4 m-4">
+      <div class="flex justify-between items-start">
+        <h3 class="text-lg font-semibold">EVCPlus Payment</h3>
+        <button id="closePaymentModal" aria-label="Close modal" class="text-gray-600 hover:text-gray-900">✕</button>
+      </div>
+      <div class="mt-3">
+        <label for="paymentNumber" class="block text-sm font-medium">Phone Number</label>
+        <input type="text" id="paymentNumber" class="mt-1 block w-full rounded-md border p-2 text-sm sm:text-base" placeholder="+2526xxxxxxx" />
+      </div>
+      <div class="mt-4 flex justify-end">
+        <button id="payBtn" class="px-4 py-2 rounded-md bg-orange-500 text-white">Pay</button>
+      </div>
+    </div>
+  </div>
+
+ 
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 mt-16">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+      
+      <!-- Logo & About -->
+      <div>
+        <h2 class="text-2xl font-bold text-orange-500 mb-4 text-2xl font-bold mb-2 text-orange-600">☕ Coffee Shop</h2>
+        <p class="text-gray-400 leading-relaxed">
+          Brewing happiness in every cup. Freshly roasted beans, cozy vibes, and unforgettable flavors. 
+          Join us for your daily coffee ritual.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-white">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-orange-500 transition">Home</a></li>
+          <li><a href="#menu" class="hover:text-orange-500 transition">Shop</a></li>
+          <li><a href="#about" class="hover:text-orange-500 transition">About</a></li>
+          <li><a href="#contact" class="hover:text-orange-500 transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Opening Hours -->
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-white">Opening Hours</h3>
+        <ul class="space-y-2">
+          <li>Saturday - Thursday: 7am - 9pm</li>
+          <li>Thursday: 8am - 10pm</li>
+          <li>Friday: Closed</li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-white">Stay Connected</h3>
+        <form class="flex flex-col sm:flex-row gap-3">
+          <input type="email" placeholder="Enter your email" 
+            class="flex-1 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800">
+          <button type="submit" 
+            class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+            Subscribe
+          </button>
+        </form>
+        <div class="flex gap-4 mt-6 text-xl">
+          <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-yellow-500 transition"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="text-center text-gray-500 mt-12 border-t border-gray-700 pt-6 text-sm">
+      © 2025  Café Modern. All rights reserved. Made with ❤ for coffee lovers.
+    </div>
+  </footer>
+
+  <!-- FontAwesome Icons -->
+  <script src="https://kit.fontawesome.com/a2e0e9f6c0.js" crossorigin="anonymous"></script>
+</body>
+<script>
+  // ==================== Sample Data ====================
+const MENU_ITEMS = [
+  { id: 'espresso', category: 'Hot Drinks', name: 'Espresso', desc: 'Rich and bold single shot.', price: 2.5, image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop&s=1', featured: true},
+  { id: 'latte', category: 'Hot Drinks', name: 'Caffè Latte', desc: 'Creamy steamed milk over espresso.', price: 3.5, image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop&s=1', featured: true},
+  { id: 'coldbrew', category: 'Cold Drinks', name: 'Cold Brew', desc: 'Slow-steeped coffee, smooth finish.', price: 4.0, image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop&s=1', featured: false},
+  { id: 'croissant', category: 'Pastries', name: 'Butter Croissant', desc: 'Flaky and golden.', price: 2.75, image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&s=1', featured: false},
+];
+
+// ==================== Utilities ====================
+function fmt(n){ return '$' + Number(n).toFixed(2); }
+
+// ==================== Cart ====================
+const CART_KEY = 'coffee_cart_v1';
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+
+function saveCart(){ 
+  localStorage.setItem(CART_KEY, JSON.stringify(cart)); 
+  renderCart(); 
+  updateCartCount(); 
+}
+
+function addToCart(id, qty=1){ 
+  if(!cart[id]) cart[id]=0; 
+  cart[id]+=qty; 
+  saveCart(); 
+}
+
+function removeFromCart(id){ 
+  delete cart[id]; 
+  saveCart(); 
+}
+
+function setQty(id, qty){ 
+  if(qty <= 0) removeFromCart(id); 
+  else { cart[id]=qty; saveCart(); } 
+}
+
+function cartItemsList(){ 
+  return Object.entries(cart).map(([id, qty])=>{
+    const item = MENU_ITEMS.find(i=>i.id===id);
+    return { ...item, qty };
+  }).filter(Boolean);
+}
+
+function cartSubtotal(){ 
+  return cartItemsList().reduce((s,i)=>s+i.price*i.qty,0); 
+}
+
+function renderCart(){
+  const cartEl = document.getElementById('cartItems');
+  cartEl.innerHTML = '';
+  const items = cartItemsList();
+  if(items.length===0){ 
+    cartEl.innerHTML='<p class="text-gray-600">Your cart is empty.</p>'; 
+    document.getElementById('cartSubtotal').textContent = fmt(0); 
+    return; 
+  }
+  items.forEach(i=>{
+    const row = document.createElement('div');
+    row.className='flex items-center gap-3 border-b py-3';
+    row.innerHTML=`
+      <img src="${i.image}" alt="${i.name}" loading="lazy" class="w-16 h-12 object-cover rounded" />
+      <div class="flex-1">
+        <div class="flex justify-between"><strong>${i.name}</strong><span>${fmt(i.price)}</span></div>
+        <div class="mt-2 flex items-center gap-2">
+          <button class="qtyBtn px-2 py-1 border text-sm sm:text-base" data-id="${i.id}" data-op="-">-</button>
+          <span aria-live="polite">${i.qty}</span>
+          <button class="qtyBtn px-2 py-1 border text-sm sm:text-base" data-id="${i.id}" data-op="+">+</button>
+          <button class="ml-4 text-sm text-red-600 removeBtn" data-id="${i.id}">Remove</button>
+        </div>
+      </div>
+    `;
+    cartEl.appendChild(row);
+  });
+  document.getElementById('cartSubtotal').textContent = fmt(cartSubtotal());
+}
+
+function updateCartCount(){
+  const total = Object.values(cart).reduce((s,n)=>s+n,0);
+  document.getElementById('cartCount').textContent = total;
+  const mobile = document.getElementById('cartCountMobile'); 
+  if(mobile) mobile.textContent=total;
+}
+
+// ==================== Menu ====================
+const menuGrid = document.getElementById('menuGrid');
+function renderMenu(){
+  menuGrid.innerHTML = '';
+  MENU_ITEMS.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'fade-in show bg-white rounded-lg overflow-hidden shadow p-4 flex flex-col';
+    card.setAttribute('role','listitem');
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-40 sm:h-48 md:h-56 object-cover rounded-md" />
+      <div class="mt-3 flex-1 flex flex-col">
+        <h3 class="font-semibold text-lg">${item.name}</h3>
+        <p class="text-sm sm:text-base text-gray-600 flex-1">${item.desc}</p>
+        <div class="mt-3 flex items-center justify-between">
+          <span class="font-medium">${fmt(item.price)}</span>
+          <div class="flex gap-2">
+            <button class="detailsBtn px-3 py-1 border rounded-md text-sm sm:text-base" data-id="${item.id}">Details</button>
+            <button class="addBtn px-3 py-1 rounded-md bg-orange-500 text-white text-sm sm:text-base" data-id="${item.id}">Add</button>
+          </div>
+        </div>
+      </div>
+    `;
+    menuGrid.appendChild(card);
+  });
+  attachMenuHandlers();
+}
+
+// ==================== Carousel ====================
+const carouselList = document.getElementById('carouselList');
+let carouselIndex = 0;
+
+function renderCarousel(){
+  const featured = MENU_ITEMS.filter(i=>i.featured);
+  carouselList.innerHTML = '';
+  featured.forEach(i=>{
+    const li = document.createElement('li');
+    li.className = 'min-w-full p-4';
+    li.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <img src="${i.image}" alt="${i.name}" loading="lazy" class="w-full h-40 sm:h-48 md:h-64 object-cover rounded-md" />
+        <div>
+          <h3 class="text-xl font-semibold">${i.name}</h3>
+          <p class="mt-2 text-gray-600">${i.desc}</p>
+          <p class="mt-2 font-bold">${fmt(i.price)}</p>
+        </div>
+      </div>
+    `;
+    carouselList.appendChild(li);
+  });
+  updateCarousel();
+}
+
+function updateCarousel(){
+  const items = carouselList.children.length;
+  if(!items) return;
+  const width = carouselList.children[0].clientWidth;
+  carouselList.style.transform = `translateX(-${carouselIndex * width}px)`;
+}
+
+// ==================== Modals ====================
+const itemModal = document.getElementById('itemModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalAddBtn = document.getElementById('modalAddBtn');
+let lastFocused = null;
+
+function openModal(itemId){
+  const item = MENU_ITEMS.find(i=>i.id===itemId);
+  if(!item) return;
+  modalTitle.textContent = item.name;
+  modalBody.innerHTML = `
+    <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-40 object-cover rounded-md" />
+    <p class="mt-2 text-gray-600">${item.desc}</p>
+    <p class="mt-2 font-semibold">${fmt(item.price)}</p>
+  `;
+  modalAddBtn.dataset.id = item.id;
+  showModal();
+}
+
+function showModal(){
+  lastFocused = document.activeElement;
+  itemModal.classList.remove('hidden');
+  itemModal.querySelector('button, [href], input, textarea')?.focus();
+}
+
+function hideModal(){
+  itemModal.classList.add('hidden');
+  lastFocused?.focus();
+}
+
+// ==================== Menu Handlers ====================
+function attachMenuHandlers(){
+  document.querySelectorAll('.addBtn').forEach(b=>b.onclick=e=>{ addToCart(e.currentTarget.dataset.id); });
+  document.querySelectorAll('.detailsBtn').forEach(b=>b.onclick=e=>{ openModal(e.currentTarget.dataset.id); });
+}
+
+// ==================== Cart Buttons ====================
+const cartElUI = document.getElementById('cart');
+document.getElementById('openCartBtn').addEventListener('click', ()=>{ cartElUI.style.transform='translateX(0)'; cartElUI.setAttribute('aria-hidden','false'); });
+document.getElementById('closeCartBtn').addEventListener('click', ()=>{ cartElUI.style.transform='translateX(100%)'; cartElUI.setAttribute('aria-hidden','true'); });
+document.getElementById('openCartBtnMobile').addEventListener('click', ()=>{ cartElUI.style.transform='translateX(0)'; cartElUI.setAttribute('aria-hidden','false'); document.getElementById('mobileMenu').classList.add('hidden'); });
+
+cartElUI.addEventListener('click',(e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  if(btn.classList.contains('qtyBtn')){
+    const id=btn.dataset.id; 
+    const op=btn.dataset.op;
+    const current = cart[id]||0; 
+    setQty(id, op==='+'? current+1: current-1);
+  } else if(btn.classList.contains('removeBtn')){
+    removeFromCart(btn.dataset.id);
+  }
+});
+
+document.getElementById('closeModal').addEventListener('click', hideModal);
+modalAddBtn.addEventListener('click', ()=>{ addToCart(modalAddBtn.dataset.id); hideModal(); });
+
+// ==================== Mobile Menu Toggle ====================
+document.getElementById('menuToggle').addEventListener('click', ()=>{
+  const mobile=document.getElementById('mobileMenu'); 
+  const hidden=mobile.classList.toggle('hidden');
+  document.getElementById('menuToggle').setAttribute('aria-expanded', String(!hidden));
+});
+
+// ==================== Smooth Scroll ====================
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',(e)=>{
+    const href=a.getAttribute('href');
+    if(href.startsWith('#')){ e.preventDefault(); const el=document.querySelector(href); if(el) el.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+// ==================== Contact Form ====================
+document.getElementById('contactForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  let ok=true;
+  const name=document.getElementById('name');
+  const email=document.getElementById('email');
+  const message=document.getElementById('message');
+  if(!name.value.trim()){ document.getElementById('nameError').classList.remove('hidden'); ok=false; } else document.getElementById('nameError').classList.add('hidden');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){ document.getElementById('emailError').classList.remove('hidden'); ok=false; } else document.getElementById('emailError').classList.add('hidden');
+  if(!message.value.trim()){ document.getElementById('messageError').classList.remove('hidden'); ok=false; } else document.getElementById('messageError').classList.add('hidden');
+  if(ok){ alert('Thanks! Message sent (demo).'); e.target.reset(); }
+});
+
+// ==================== Fade-in Observer ====================
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('show'); observer.unobserve(entry.target); } });
+},{ threshold:0.1 });
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// ==================== Payment ====================
+const paymentModal = document.getElementById('paymentModal');
+const closePaymentModal = document.getElementById('closePaymentModal');
+const payBtn = document.getElementById('payBtn');
+const paymentNumber = document.getElementById('paymentNumber');
+
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  if(cartItemsList().length===0){ alert("Your cart is empty!"); return; }
+  paymentModal.classList.remove('hidden');
+  paymentNumber.focus();
+});
+
+closePaymentModal.addEventListener('click', ()=>{
+  paymentModal.classList.add('hidden');
+  paymentNumber.value='';
+});
+
+function clearCartAnimation(){
+  const cartElC = document.getElementById('cartItems');
+  cartElC.style.transition='opacity 0.5s';
+  cartElC.style.opacity='0';
+  setTimeout(()=>{
+    cart={};
+    saveCart();
+    cartElC.style.opacity='1';
+  },500);
+}
+payBtn.addEventListener('click', () => {
+  // Nadiifi input-ka: tirtir spaces
+  const rawInput = paymentNumber.value;
+  const num = rawInput.trim().replace(/\s+/g, '');
+  console.log("Phone number entered:", num, "Length:", num.length);
+
+  // Haddii number-ka sax yahay
+  const validNumber = /^(\+2526\d{6}|06\d{6})$/.test(num);
+
+  if (!validNumber) {
+    // Haddii number-ka qaldan
+    alert("please enter valid number of somalia example: +2526xxxxxxx or 06xxxxxxx after that you must enter 6 numbers ");
+    paymentNumber.focus();
+    return; // stop execution
+  }
+
+  // Haddii number-ka sax yahay
+  alert("Hambalyo! Lacagta waa dirtay ✅");
+
+  // Xir modal-ka
+  paymentModal.classList.add('hidden');
+  paymentNumber.value = '';
+
+  // Nadiifi cart
+  clearCartAnimation();
+});
+
+
+
+document.getElementById('closeCartBtn').addEventListener('click', () => {
+  // Close cart sidebar
+  cartElUI.style.transform = 'translateX(100%)';
+  cartElUI.setAttribute('aria-hidden', 'true');
+
+  // Close payment modal if open
+  if (!paymentModal.classList.contains('hidden')) {
+    paymentModal.classList.add('hidden');
+    paymentNumber.value = '';
+  }
+});
+
+
+
+
+// ==================== Init ====================
+renderMenu();
+renderCart();
+updateCartCount();
+renderCarousel();
+
+</script>
+</html>
